@@ -1,0 +1,30 @@
+from collections import defaultdict
+import re, nltk
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer
+
+nltk.download("stopwords", quiet=True)
+stop_words = set(stopwords.words("english"))
+stemmer = PorterStemmer()
+
+def preprocess(text):
+    return [stemmer.stem(w) for w in re.findall(r"\b\w+\b", text.lower()) if w not in stop_words]
+
+docs = [
+    "Python is a programming language. Python is popular for data science",
+    "Information Retrieval is a field of CS",
+    "Stemming helps in information retrieval",
+    "Information Retrieval Stop word removal improves the efficiency",
+]
+
+index = defaultdict(set)
+for i, doc in enumerate(docs):
+    for token in preprocess(doc):
+        index[token].add(i)
+
+def search(query):
+    tokens = preprocess(query)
+    return sorted(set.intersection(*(index[t] for t in tokens))) if tokens else []
+
+for q in ("Python programming", "Information Retrieval"):
+    print("Query:", q, "-> documents:", search(q))
