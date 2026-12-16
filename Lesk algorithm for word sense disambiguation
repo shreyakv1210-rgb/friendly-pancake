@@ -1,0 +1,20 @@
+import nltk
+from nltk.corpus import wordnet as wn
+from nltk.tokenize import word_tokenize
+nltk.download('wordnet')
+nltk.download('punkt')
+nltk.download('omw-1.4')
+
+def simple_lesk(word,sentence):
+      context = {w.lower() for w in word_tokenize(sentence)}
+      return max(
+                wn.synsets(word),
+                key = lambda s: len(context & {w.lower() for w in word_tokenize(f"{s.definition()} {' '.join(s.examples())}")}),
+                default = None
+      )
+for s in[
+      "He deposited the cash at a bank near the river after fishing",
+      "Ravi withdraw money in the bank"
+]:
+      res = simple_lesk('bank',s)
+      print(f"Sense {res.name()}\nDefinition {res.definition()}")
