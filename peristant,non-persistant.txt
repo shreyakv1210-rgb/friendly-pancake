@@ -1,0 +1,18 @@
+sudo service apache2 start
+ifconfig
+sudo ip addr add 172.16.10.1/16 dev enp0s3
+sudo nano /etc/apache2/apach2.conf
+cd /var/www/html
+gedit file_name.html ----->>  
+    !DOCTYPE html
+    <html>
+    <body>
+    <h2>images gallery</h2>
+    <img src = "img1.jpg" style = "width:304px;height:228px;">
+    </body>
+    </html>
+browser->clear everything->ctrl+shift+delete
+search->about:config->accept everything->maxpersistant thing=0->nonpersistant and 2/10 for persistant and the boolean thing should be false for non and true for persistant
+open new tab->172.16.10.1/file_name.html->dont enter
+open wireshark->any->start capturing->enter the browser now->wireshark stop->search http
+authentication->user:seed and passwor:root123
