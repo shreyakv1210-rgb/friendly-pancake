@@ -1,0 +1,17 @@
+import math
+docs = [
+        "The cat sat on the mat",
+        "The dog played in the park",
+        "cat and dog re good pets"
+]
+processed = [[w.lower().strip(".,") for w in d.split()] for d in docs]
+term = "cat"
+tf_scores = [d.count(term)/len(d) for d in processed]
+df = sum(term in d for d in processed)
+idf = math.log10(len(processed)/df) if df else 0.0
+print(f"Term:'{term}'\nTF-scores")
+for i,tf in enumerate(tf_scores,1):
+      print(f"Doc{i}:{tf:.3f}")
+print(f"\nIDF score:'{idf:.3f}'\n\nTF-IDF scores")
+for i,tf in enumerate(tf_scores,1):
+        print(f"Doc{i}:{tf*idf:.3f}")
