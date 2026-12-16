@@ -1,0 +1,19 @@
+from fastcoref import FCoref
+
+text = """
+John went to the market.
+He bought some fruits.
+Mary met John there.
+She talked to him.
+"""
+
+clusters = FCoref(device='cpu').predict(texts=[text])[0].get_clusters()
+
+print("Original Text:\n", text, sep="")
+print("\nCoreference Clusters:")
+for c in clusters:
+    print(c)
+
+print("\nResolved Text:")
+for c in clusters:
+    print("Same entity:", " = ".join(c))
