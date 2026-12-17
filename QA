@@ -1,0 +1,24 @@
+a)
+qa = {
+    "what is nlp": "NLP stands for Natural Language Processing.",
+    "what is python": "Python is a high-level programming language.",
+    "what is ai": "AI stands for Artificial Intelligence.",
+    "what is ml": "ML stands for Machine Learning."
+}
+
+q = input("Enter your question: ").lower().strip(" ?")
+print("Answer:", qa[q]) if q in qa else print("Sorry, answer not found.")
+
+
+----------------------------------------------------------------------------
+
+b)
+from transformers import pipeline
+
+qa = pipeline("question-answering", model="distilbert-base-cased-distilled-squad", framework="pt")
+data = """ Python is ahigh level programming language created by Guido van Rossum and first released in 1991.
+It is designed to be easy to read and write,making it accessible for beginners while also powerful enough for expert."""
+
+print("Hi")
+for q in ["who created python?", "What for python is designed?"]:
+    print(f"Questions : {q}\nAnswer {qa(question=q, context=data)['answer']}\n")
